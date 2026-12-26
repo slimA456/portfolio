@@ -1,4 +1,5 @@
 
+import supportai from "./assets/supportai-dashboard.png"
 import portal_img from "./assets/portal_img.png"
 import appointment from "./assets/appointment.png"
 import main_banner_bg from "./assets/main_banner_bg.png"
@@ -11,90 +12,67 @@ import { GrGithub } from "react-icons/gr";
 import { GrLinkedin } from "react-icons/gr";
 import { AiOutlineMail } from "react-icons/ai";
 import { FaArrowCircleRight } from "react-icons/fa";
-export const specialized =[
+export const specialized = [
     {
         id: "1",
-        name: "Performance Optimization",
-        description: "Expert in core web vitals, code splitting, lazy loading and bundle optimization",
-        performance: '40% faster load times, 98+ PageSpeed',
-        icon: CgPerformance 
+        name: "Backend APIs & Databases",
+        description: "REST APIs with FastAPI, SQLAlchemy, Pydantic and PostgreSQL.",
+        performance: "Ownership checks, transactions and rollback",
+        icon: CgPerformance
     },
     {
         id: "2",
-        name: "Responsive Design",
-        description: "Mobile-first development with pixel-perfect implementation across devices",
-        performance: 'WCAG accessibility standards, cross-browser compatibility',
-        icon: DiResponsive 
+        name: "AI & Workflow Automation",
+        description: "Groq API tool calling, human approval, background notifications and APScheduler reporting.",
+        performance: "Retry mechanisms and idempotent workflows",
+        icon: GiMatterStates
     },
     {
         id: "3",
-        name: "State Management",
-        description: "Redux, Zustand, React Query for complex application state",
-        performance: 'Scalable architecture for 500+ daily active users',
-        icon: GiMatterStates 
+        name: "Frontend Development",
+        description: "HTML, CSS, JavaScript, React, Next.js, TypeScript and Tailwind CSS.",
+        performance: "Accessible, reusable UI components and API integration",
+        icon: DiResponsive
     },
     {
         id: "4",
-        name: "Testing & CI/CD",
-        description: "Cypress end-to-end testing, automated deployment pipelines",
-        performance: 'Stable releases, maintained code quality',
-        icon:SiSpeedtest 
+        name: "Testing & Deployment",
+        description: "pytest, Vitest, Git, structured logging, Docker and Render deployment.",
+        performance: "SupportAI: 181 backend tests passed",
+        icon: SiSpeedtest
     },
 ]
 
 export const NavItems = [
-    {
-         id:'1',
-        Link:'Home',
-        Href:'#home',
-        
-    },
-    {
-        id:'2',
-        Link:'About',
-        Href:'#about',
-        
-    },
-    {
-        id:'3',
-        Link:'Portfolio',
-        Href:'#featured'
-    },
-    {
-        id:'4',
-        Link:'Contact',
-        Href:'#contact'
-    },
-    {
-        id:'5',
-        Link:'Services',
-        Href:'#services'
-    }
+    { id: '1', Link: 'Home', Href: '#home' },
+    { id: '3', Link: 'Projects', Href: '#featured' },
+    { id: '2', Link: 'About', Href: '#about' },
+    { id: '5', Link: 'Skills', Href: '#services' },
+    { id: '4', Link: 'Contact', Href: '#contact' }
  ]
 
 export const PageLoad = [
-    {
-        id:'1',
-        performance:"40%",
-        name:"Faster performance"
-    },
-    {
-        id:'2',
-        performance:"30%",
-        name:"more engagement"
-    },
-    {
-        id:'3',
-        performance:"98+",
-        name:"pagespeed score"
-    }
+    { id: '1', performance: "181", name: "Backend tests passed" },
+    { id: '2', performance: "58", name: "Frontend tests passed" },
+    { id: '3', performance: "5", name: "Portfolio projects" }
 ]
 
 export const featuredProject = [
   {
+        id: 'supportai',
+        name: "SupportAI — Customer Support Automation V2",
+        description: "Full-stack portfolio demo for AI-assisted support, with human-approved ticket creation, authenticated workflows, scheduled reports, notifications, retries and transaction safety. Documented test results: 181 backend and 58 frontend tests passed. Demo uses simulated orders; email and scheduling are configurable.",
+        image: supportai,
+        techStack: ["Python", "FastAPI", "PostgreSQL", "React"],
+        Icon: FaArrowCircleRight,
+        url: "https://supportai-frontend-qqu6.onrender.com",
+        repo: "https://github.com/slimA456/ai--support-customer-support",
+        docs: "https://ai-support-customer-support.onrender.com/docs"
+  },
+  {
         id: '1',
         name: "Appointment App",
-        description: "This website helps users book doctor appointments.",
+        description: "Responsive appointment-booking interface for browsing doctors and booking appointments.",
         image: appointment,
         techStack: ["React", "Tailwind", "Clerk", "TypeScript"],
         Icon: FaArrowCircleRight,
@@ -103,7 +81,7 @@ export const featuredProject = [
   {
         id: '2',
         name: "Job Portal App",
-        description: "A portal where job seekers find opportunities and employers recruit.",
+        description: "Job portal interface for browsing opportunities and employer recruitment workflows.",
         image: portal_img,
         techStack: ["React", "Tailwind", "Clerk", "TypeScript"],
         Icon: FaArrowCircleRight,
@@ -112,7 +90,7 @@ export const featuredProject = [
   {
         id: '3',
         name: "Grocery Delivery App",
-        description: "This website helps customers shop from the comfort of their home.",
+        description: "Online grocery shopping interface with product browsing and cart workflows.",
         image: main_banner_bg,
         techStack: ["React", "Tailwind", "Clerk", "TypeScript"],
         icon: FaArrowCircleRight,
@@ -121,7 +99,7 @@ export const featuredProject = [
   {
         id: '4',
         name: "Restaurant Website",
-        description: "This website helps customers order and explore menus online.",
+        description: "Responsive restaurant website for exploring menus and ordering.",
         image: header_img,
         techStack: ["React", "Tailwind", "Clerk", "TypeScript"],
         Icon: FaArrowCircleRight,
@@ -130,21 +108,9 @@ export const featuredProject = [
 ]
 
 export const Additional = [
-    {
-        id:'1',
-        Name:"Node js",
-        Description:"API integration & backend communication"
-    },
-    {
-        id:'2',
-        Name:"Node js",
-        Description:"Database design for Lms platform"
-    },
-    {
-        id:'3',
-        Name:"Node js",
-        Description:"Real-time features & authentication"
-    }
+    { id: '1', Name: "SQLAlchemy & Pydantic", Description: "Database models and API validation" },
+    { id: '2', Name: "APScheduler & Groq API", Description: "Scheduled jobs and AI tool calling" },
+    { id: '3', Name: "Git, Docker & Render", Description: "Version control and deployment" }
 ]
 
 export const QuickLinks = [
@@ -152,22 +118,22 @@ export const QuickLinks = [
     {
         id:"1",
         name:"About",
-        Link:"/About"
+        Link:"#about"
     },
     {
         id:"2",
-        name:"projects",
-         Link:"/Featured"
+        name:"Projects",
+         Link:"#featured"
     },
     {
         id:"3",
-        name:"skills",
-        Link:"Specialized"
+        name:"Skills",
+        Link:"#services"
     },
     {
         id:"4",
         name:"Contact",
-        Link:"/Contact"
+        Link:"#contact"
     },
     
 
@@ -176,17 +142,20 @@ export const QuickLinks = [
 export const connect = [
     {
         id:"1",
-        name:"Github",
+        name:"GitHub",
+        url:"https://github.com/slimA456",
         icon:  GrGithub
     },
     {
         id:"2",
-        name:"Linkedin",
+        name:"LinkedIn",
+        url:"https://www.linkedin.com/in/abu-samura-386897340/",
         icon: GrLinkedin
     },
     {
         id:"3",
         name:"Email",
+        url:"mailto:abubakarrsamura105@gmail.com",
         icon: AiOutlineMail
     }
 ]
