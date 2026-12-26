@@ -1,6 +1,6 @@
 import React from "react";
 import { specialized } from "../../Content";
-import { motion } from "framer-motion"
+import { motion as Motion } from "framer-motion"
 
 export default function SpecializedList() {
   return (
@@ -9,7 +9,7 @@ export default function SpecializedList() {
     {specialized.map((item) => {
       const Icon = item.icon;
       return (
-        <motion.div 
+        <Motion.div 
     initial = {{opacity: 0, y: 50}}
     whileInView={{opacity:1, y:0}}
     transition={{duration:1,ease: "easeOut"}}
@@ -24,7 +24,7 @@ export default function SpecializedList() {
             <small className="font-bold mt-4  space-mono-regular">{item.performance}</small>
           </div>
              
-        </motion.div>
+        </Motion.div>
         
       );
     })}

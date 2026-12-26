@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { GoArrowUpRight } from "react-icons/go";
 import { AiOutlineMail } from "react-icons/ai";
 import { GrLinkedin } from "react-icons/gr";
 import { IoIosLocate } from "react-icons/io";
 import { GiClockwork } from "react-icons/gi";
-import { motion } from "framer-motion"
+import { motion as Motion } from "framer-motion"
 import { TbBrandTelegram } from "react-icons/tb";
 
 const Contact = () => {
@@ -23,7 +23,6 @@ const [errors , setErrors] = useState(
 )
 
 const [isSubmitting , setIsSubmitting] = useState(false)
-const [isSubmitted , setIsSubmitted] = useState(false)
 const [serverError, setServerError] = useState('')
 const [serverMessage, setServerMessage] = useState('')
 
@@ -37,20 +36,20 @@ const validateField = (e) =>{
   switch (name){
     case 'name' :
       if (!value.trim()) error = "Name is required"
-      else if (value.length < 2) error = " Name must be atleast 2 character"
-      else if (value.length > 50) error = " Name must be less than 50 character"
+      else if (value.length < 2) error = " Name must be at least 2 characters"
+      else if (value.length > 50) error = " Name must be at most 50 characters"
       break;
       
       case 'email' :
-        if (!value.trim()) error = "email is required"
+        if (!value.trim()) error = "Email is required"
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
         error = 'Please enter a valid email address';
       }
       break;
 
       case 'message' :
-      if (!value.trim()) error = "message  is required"
-      else if (value.length < 10) error = " message must be atleast 10 character"
+      if (!value.trim()) error = "Message is required"
+      else if (value.length < 10) error = " Message must be at least 10 characters"
       else if (value.length > 2000) error = " message is too long (max 2000)"
       break;
       
@@ -60,15 +59,15 @@ const validateField = (e) =>{
 
 }
 
-const validateForm = () =>{
+const validateForm = useCallback(() => {
   const newErrors = {}
   let isValid = true;
 
   if (!formData.name.trim()){
-    newErrors.name = "name is required"
+    newErrors.name = "Name is required"
     isValid = false
   }else if (formData.name.length < 2){
-    newErrors.name = 'Name must be at least 2 character'
+    newErrors.name = 'Name must be at least 2 characters'
     isValid = false;
   }
 
@@ -86,11 +85,14 @@ const validateForm = () =>{
   } else if (formData.message.length < 10) {
     newErrors.message = 'Please provide more details (min 10 characters)';
     isValid = false;
+  } else if (formData.message.length > 2000) {
+    newErrors.message = 'Message is too long (max 2000 characters)';
+    isValid = false;
   }
 
   setErrors(newErrors);
   return { isValid, newErrors };
-};
+}, [formData]);
 
 const handleChange = (e) => {
   const { name, value } = e.target;
@@ -115,7 +117,7 @@ useEffect(() => {
   }, 500); // Validate 500ms after user stops typing
 
   return () => clearTimeout(timer);
-}, [formData.name, formData.email, formData.message]);
+}, [formData.name, formData.email, formData.message, validateForm]);
 
 const handleSubmit = async (e) => {
   e.preventDefault();
@@ -152,7 +154,6 @@ const handleSubmit = async (e) => {
     if (response.ok) {
       const data = await response.json().catch(() => null);
       console.info('Contact submit success:', { status: response.status, body: data });
-      setIsSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
       setServerMessage(data?.message || 'Message sent successfully!');
       setServerError('');
@@ -168,7 +169,6 @@ const handleSubmit = async (e) => {
 
       // Reset success message after 5 seconds
       setTimeout(() => {
-        setIsSubmitted(false);
         setServerMessage('');
       }, 5000);
     } else {
@@ -178,7 +178,7 @@ const handleSubmit = async (e) => {
       try {
         const json = text ? JSON.parse(text) : null;
         msg = json?.error || json?.message || text;
-      } catch (e) {
+      } catch {
         msg = text || `Submission failed (${response.status})`;
       }
       console.error('Contact submit failed:', { status: response.status, body: msg });
@@ -194,7 +194,7 @@ const handleSubmit = async (e) => {
 };
 
   return (
-    <motion.div 
+    <Motion.div 
     id="contact"
     initial = {{opacity: 0, y: 50}}
     whileInView={{opacity:1, y:0}}
@@ -205,55 +205,54 @@ const handleSubmit = async (e) => {
     Let’s Work Together
   </h1>
   <p className="font-bold  mt-4 text-center max-w-xl space-mono-regular">
-    Open to remote Frontend engineering roles and select freelance projects. 
-    Currently employed but exploring new opportunities
+    Open to remote junior backend, full-stack and AI automation roles, as well as freelance contracts. Available immediately.
   </p>
 
-   <motion.div 
+   <Motion.div 
     initial = {{opacity: 0, y: 50}}
     whileInView={{opacity:1, y:0}}
     transition={{duration:1,ease: "easeOut"}}
     viewport={{once:true, amount:0.2}} className="flex flex-col lg:flex-row gap-5 w-full mt-8 space-mono-regular">
     {/* Left Section */}
-     <motion.div 
+     <Motion.div 
     initial = {{opacity: 0, y: 50}}
     whileInView={{opacity:1, y:0}}
     transition={{duration:1,ease: "easeOut"}}
     viewport={{once:true, amount:0.2}} className="flex-1">
       <h1 className=" sm:text-2xl text-xl font-bold space-mono-bold-italic">What I'm Looking For</h1>
       <div>
-        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> Full-time remote frontend engineering roles</p>
-        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> Contract opportunities (20+ hours/week)</p>
-        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> High-impact projects at growing startups</p>
-        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> Performance optimization consulting</p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> Remote junior Python / FastAPI backend roles</p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> Remote freelance and contract opportunities</p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> Full-stack and AI automation projects</p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><GoArrowUpRight/> REST APIs, database integration and workflow automation</p>
 
         <h1 className="text-xl sm:text-2xl font-bold">Direct Contact</h1>
-        <p className="mt-4 mb-4 flex items-center gap-2"><AiOutlineMail/> abubakarrsanura105@gmail.com</p>
-        <p className="mt-4 mb-4 flex items-center gap-2"><GrLinkedin/> linkedin.com</p>
-        <p className="mt-4 mb-4 flex items-center gap-2"><IoIosLocate/> Uganda, Kampala</p>
-        <p className="mt-4 mb-4 flex items-center gap-2"><GiClockwork/> Excellent overlap with EU/US East Coast</p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><AiOutlineMail/> <a href="mailto:abubakarrsamura105@gmail.com">abubakarrsamura105@gmail.com</a></p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><GrLinkedin/> <a href="https://www.linkedin.com/in/abu-samura-386897340/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><IoIosLocate/> Kampala, Uganda</p>
+        <p className="mt-4 mb-4 flex items-center gap-2"><GiClockwork/> East Africa Time (UTC+3)</p>
       </div>
 
-       <motion.div 
+       <Motion.div 
     initial = {{opacity: 0, y: 50}}
     whileInView={{opacity:1, y:0}}
     transition={{duration:1,ease: "easeOut"}}
     viewport={{once:true, amount:0.2}} className=" p-4 rounded-lg mt-8">
         <h1 className="sm:text-lg lg:xl  space-mono-bold-italic">Current Availability</h1>
         <p className="mt-4 mb-4 text-center space-mono-regular">
-          Available for new opportunities with 2-week notice. Immediate start for the right role.
+          Available immediately for remote work.
         </p>
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
 
     {/* Right Section (Form) */}
-     <motion.div 
+     <Motion.div 
     initial = {{opacity: 0, y: 50}}
     whileInView={{opacity:1, y:0}}
     transition={{duration:1,ease: "easeOut"}}
     viewport={{once:true, amount:0.2}}
      className="my-box rounded-xl flex-1">
-      <motion.form 
+      <Motion.form 
     initial = {{opacity: 0, y: 50}}
     whileInView={{opacity:1, y:0}}
     transition={{duration:1,ease: "easeOut"}}
@@ -262,22 +261,22 @@ const handleSubmit = async (e) => {
        onSubmit={handleSubmit}
        noValidate>
         {serverMessage && (
-         <motion.p
+         <Motion.p
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-green-600 text-sm mt-2"
          >
           {serverMessage}
-         </motion.p>
+         </Motion.p>
         )}
         {serverError && (
-         <motion.p
+         <Motion.p
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-red-500 text-sm mt-2"
          >
           {serverError}
-         </motion.p>
+         </Motion.p>
         )}
         <span 
         className="font-bold mt-4"
@@ -287,12 +286,12 @@ const handleSubmit = async (e) => {
         onBlur={validateField}
         value={formData.name} />
         {errors.name && (
-         <motion.p 
+         <Motion.p 
           initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-red-500 text-sm mt-1">
           {errors.name}
-         </motion.p>
+         </Motion.p>
 
         
         )}
@@ -303,12 +302,12 @@ const handleSubmit = async (e) => {
         value={formData.email}
         onBlur={validateField}  />
         {errors.email && (
-          <motion.p
+          <Motion.p
           initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-red-500 text-sm mt-1">
           {errors.email}
-        </motion.p>
+        </Motion.p>
         )}
 
         <span className="font-bold mt-4">
@@ -323,9 +322,9 @@ const handleSubmit = async (e) => {
         ></textarea>
 
         <p className="font-bold  rounded-xl mt-2 space-mono-regular">
-          Please include: project scope, tech stack, timeline, and budget/compensation
+          Please include the role or project scope, tech stack, timeline and compensation.
         </p>
-        <motion.div
+        <Motion.div
        whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         
@@ -339,11 +338,11 @@ const handleSubmit = async (e) => {
       <span className="sm:hidden">{isSubmitting ? 'Sending' : 'Submit'}</span>
       <TbBrandTelegram size={20} className="shrink-0" />
     </button>
-        </motion.div>
-      </motion.form>
-    </motion.div>
-  </motion.div>
-</motion.div>
+        </Motion.div>
+      </Motion.form>
+    </Motion.div>
+  </Motion.div>
+</Motion.div>
   )}
 
   export default Contact

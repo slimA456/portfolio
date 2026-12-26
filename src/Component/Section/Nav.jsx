@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { NavItems } from '../../Content'
 import { CiLight } from "react-icons/ci";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { useTheme } from '../../context/AppContext';
 import { FiMenu, FiX } from "react-icons/fi"
 import { Link } from "react-router-dom";
@@ -80,7 +80,7 @@ const Nav = () => {
       {/* Right content absolutely positioned */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-4 pr-4">
         {/* Theme toggle button - hidden on mobile if menu button is shown */}
-        <motion.button 
+        <Motion.button 
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           onClick={toggleTheme}
@@ -89,7 +89,7 @@ const Nav = () => {
           aria-label="Toggle theme"
         >
           <CiLight size={40} />
-        </motion.button>
+        </Motion.button>
 
         {/* Mobile menu button */}
         <button
@@ -106,7 +106,7 @@ const Nav = () => {
 
       {/* Mobile menu */}
       {isOpen && (
-        <motion.div
+        <Motion.div
           id="mobile-menu"
           ref={menuRef}
           initial={{ opacity: 0, y: -10 }}
@@ -148,7 +148,7 @@ const Nav = () => {
               </button>
             </li>
           </ul>
-        </motion.div>
+        </Motion.div>
       )}
     </div>
   )
