@@ -19,8 +19,8 @@ const App = () => {
   <Nav/>
 </Header>
 <LandingPage/>
-<About/>
 <Featured/>
+<About/>
 <Technical/>
 <Specialized/>
 <Contact/>

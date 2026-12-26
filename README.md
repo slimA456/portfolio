@@ -1,16 +1,17 @@
-# React + Vite
+# Abu Bakarr Samura — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio for Python backend engineering, AI automation and frontend development.
 
-Currently, two official plugins are available:
+## Featured project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[SupportAI — Customer Support Automation V2](https://github.com/slimA456/ai--support-customer-support) · [Live demo](https://supportai-frontend-qqu6.onrender.com) · [API documentation](https://ai-support-customer-support.onrender.com/docs)
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm ci
+npm run dev
+npm run build
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The site is built with React, Vite and Tailwind CSS and hosted at [GitHub Pages](https://slima456.github.io/portfolio/). The build output is in `dist/` and uses the `/portfolio/` base path.

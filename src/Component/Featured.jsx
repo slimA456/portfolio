@@ -1,26 +1,26 @@
 import React from 'react'
 import { featuredProject } from '../Content'
-import { motion } from "framer-motion"
+import { motion as Motion } from "framer-motion"
 import { CgWindows } from 'react-icons/cg'
 
 const Featured = () => {
   return (
     <section id="featured" className='w-full py-20 flex flex-col items-center'>
-   <motion.h1
+   <Motion.h1
      initial={{ opacity: 0, y: 50 }}
      whileInView={{ opacity: 1, y: 0 }}
      transition={{ duration: 1, ease: 'easeOut' }}
      viewport={{ once: true, amount: 0.2 }}
-     className='text-3xl font-bold tracking-tight space-mono-bold-italic'>Featured Project</motion.h1>
- <motion.p
+     className='text-3xl font-bold tracking-tight space-mono-bold-italic'>Featured Projects</Motion.h1>
+ <Motion.p
    initial={{ opacity: 0, y: 50 }}
    whileInView={{ opacity: 1, y: 0 }}
    transition={{ duration: 0.8, delay: 0.8 }}
    viewport={{ once: true }}
    className='text-lg font-bold mt-4 tracking-wide space-mono-bold-italic'>
-   Here are my recent projects that showcase my technical skills
- </motion.p>
- <motion.div
+   Backend, AI automation and frontend projects
+ </Motion.p>
+ <Motion.div
    initial={{ opacity: 0, y: 50 }}
    whileInView={{ opacity: 1, y: 0 }}
    transition={{ duration: 0.6, delay: 0.4 }}
@@ -31,7 +31,7 @@ const Featured = () => {
 {featuredProject.map(p => {
   const Icon = p.Icon || p.icon
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.4 }}
@@ -41,21 +41,22 @@ const Featured = () => {
       <img src={p.image} alt={p.name} className='w-full h-48 md:h-56 object-cover rounded my-box' />
       <h3 className='text-3xl space-mono-bold-italic'>{p.name}</h3>
       <p className='text-base mt-2 grow'>{p.description}</p>
+      {p.repo && <p className='text-base mt-2'><a href={p.repo} target='_blank' rel='noopener noreferrer'>GitHub source ↗</a> · <a href={p.docs} target='_blank' rel='noopener noreferrer'>API documentation ↗</a></p>}
       <span className='flex items-center mt-2 w-full justify-between text-sm'>
         <span className='truncate'>{p.techStack?.join(', ')}</span>
         {Icon && (
-          <button onClick={()=>window.open(p.url, "_blank")} className='hidden md:inline-flex items-center justify-center p-2 rounded'>
+          <a href={p.url} target='_blank' rel='noopener noreferrer' aria-label={`Open ${p.name} live demo`} className='inline-flex items-center justify-center p-2 rounded'>
             <Icon size={28} />
-          </button>
+          </a>
         )}
       </span>
        
       
-    </motion.div>
+    </Motion.div>
   )
 })}
   
- </motion.div>
+ </Motion.div>
 
  </section>
   )
